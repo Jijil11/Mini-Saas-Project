@@ -20,7 +20,7 @@ export default function AnalyticsDashboard() {
       const res = await API.get(`/analytics/${projectId}/`);
       return res.data;
     },
-    enabled: !!projectId, // ✅ prevents undefined API call
+    enabled: !!projectId, 
   });
 
 if (isLoading) {
@@ -40,7 +40,6 @@ if (isLoading) {
   return (
     <div className="p-6 space-y-10">
 
-      {/* 🔥 HEADER */}
       <div>
         <h1 className="text-2xl font-bold text-gray-800">
           Analytics Dashboard
@@ -50,7 +49,6 @@ if (isLoading) {
         </p>
       </div>
 
-      {/* 🔥 KPI CARDS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
         <div className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition border border-gray-100">
@@ -76,7 +74,6 @@ if (isLoading) {
 
       </div>
 
-      {/* 🔥 CHART */}
       <div className="bg-white rounded-2xl shadow-md p-6 border border-gray-100">
         
         <div className="flex justify-between items-center mb-6">
@@ -104,7 +101,6 @@ if (isLoading) {
           </ResponsiveContainer>
         </div>
 
-        {/* EMPTY STATE */}
         {(!data.timeline || data.timeline.length === 0) && (
           <div className="text-center text-gray-400 mt-4 text-sm">
             No activity data available
